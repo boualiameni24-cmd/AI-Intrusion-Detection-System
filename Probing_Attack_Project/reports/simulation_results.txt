@@ -1,0 +1,33 @@
+=== Rapport de Simulation Probing Attack (2026-12-01 23:11:06) ===
+
+--- Scénario 1 : Découverte des machines actives (Host Discovery) ---
+Commande : nmap -sn 192.168.50.0/24
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-01 23:11 WAT
+Nmap scan report for ubuntu (192.168.50.10)
+Host is up (0.000035s latency).
+Nmap scan report for 192.168.50.20
+Host is up (0.0030s latency).
+Nmap done: 256 IP addresses (2 hosts up) scanned in 2.41 seconds
+
+--- Scénario 2 : Scan de ports TCP (Port Scanning) ---
+Commande : nmap -sT 192.168.50.20
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-01 23:11 WAT
+Nmap scan report for 192.168.50.20
+Host is up (0.0011s latency).
+Not shown: 999 closed ports
+PORT     STATE SERVICE
+8000/tcp open  http-alt
+
+Nmap done: 1 IP address (1 host up) scanned in 0.22 seconds
+
+--- Scénario 3 : Identification des services et versions ---
+Commande : nmap -sV 192.168.50.20
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-01 23:11 WAT
+Nmap scan report for 192.168.50.20
+Host is up (0.0011s latency).
+Not shown: 999 closed ports
+PORT     STATE SERVICE VERSION
+8000/tcp open  http    SimpleHTTPServer 0.6 (Python 3.10.12)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 6.42 seconds
