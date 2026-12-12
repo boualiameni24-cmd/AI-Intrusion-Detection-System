@@ -1,248 +1,138 @@
-﻿# \# 🛡️ AI-Based Probing Attack Detection and Prevention System
+﻿# 🛡️ AI-Based Probing Attack Detection and Prevention System
 
-# 
+## IDS – Prevention – Monitoring Dashboard
 
-# \## IDS – Prevention – Monitoring Dashboard
+### 1. Présentation du projet
 
-# 
+Cette partie du projet consiste à développer un système intelligent de détection des attaques réseau de type Probing, combinant le moteur IDS Suricata et le Machine Learning.
 
-# \### 1. Présentation du projet
+Le système surveille le trafic réseau, identifie les comportements suspects, enregistre les alertes et centralise les résultats dans un tableau de bord interactif.
 
-# 
+### 2. Objectifs
 
-# Ce projet consiste à développer un système intelligent de détection des attaques réseau de type Probing à l'aide du Machine Learning et de Suricata.
+- Surveiller le trafic réseau.
+- Détecter les activités suspectes avec un modèle Random Forest.
+- Exploiter les alertes générées par Suricata.
+- Enregistrer les alertes détectées par l'intelligence artificielle.
+- Simuler la prévention des adresses IP suspectes.
+- Visualiser les alertes et les statistiques dans un dashboard.
 
-# 
+### 3. Technologies utilisées
 
-# Le système permet de surveiller le trafic réseau, de détecter les comportements suspects, d'enregistrer les alertes et de visualiser les résultats dans un tableau de bord interactif.
+- Python
+- Scapy
+- Pandas
+- Scikit-learn
+- Random Forest
+- Suricata IDS
+- Streamlit
+- Joblib
+- Windows / PowerShell
+- Kali Linux
 
-# 
+### 4. Architecture du système
 
-# \### 2. Objectifs
+Le système comporte trois modules principaux.
 
-# 
+**A. Détection**
 
-# \- Surveiller le trafic réseau en temps réel.
+- Capture des paquets réseau avec Scapy.
+- Extraction des caractéristiques du trafic.
+- Analyse avec le modèle Random Forest.
+- Génération des alertes IA.
+- Exploitation des alertes Suricata.
 
-# \- Détecter les activités suspectes à l'aide d'un modèle Random Forest.
+**B. Prévention**
 
-# \- Exploiter les alertes générées par Suricata.
+- Identification des adresses IP suspectes.
+- Vérification des adresses IP protégées.
+- Simulation du blocage avec `prevention.py`.
 
-# \- Enregistrer les alertes détectées par l'intelligence artificielle.
+**C. Monitoring Dashboard**
 
-# \- Simuler la prévention des adresses IP suspectes.
+- Lecture des alertes Suricata depuis `eve.json`.
+- Lecture des alertes IA depuis `ai_alerts.json`.
+- Affichage du nombre total d'alertes.
+- Visualisation des statistiques, de la gravité et des IP suspectes.
 
-# \- Visualiser les alertes et les statistiques dans un Dashboard.
+### 5. Structure du projet
 
-# 
+```text
+Task_3_IDS_Prevention_Dashboard/
+│
+├── ai_detection.py
+├── dashboard.py
+├── ids_detection.py
+├── prevention.py
+├── requirements.txt
+├── README.md
+│
+├── models/
+│   └── model.pkl
+│
+└── rules/
+    └── local.rules
+```
 
-# \### 3. Technologies utilisées
+### 6. Installation et exécution
 
-# 
+Installer les dépendances :
 
-# \- Python
+```powershell
+py -m pip install -r requirements.txt
+```
 
-# \- Scapy
+Démarrer Suricata avec la règle locale (PowerShell administrateur) :
 
-# \- Pandas
+```powershell
+& "C:\Program Files\Suricata\suricata.exe" -c "C:\Program Files\Suricata\suricata.yaml" -i 192.168.111.1 -l "C:\IDS-Project\logs" -S "C:\AI-Intrusion-Detection-System\Task_3_IDS_Prevention_Dashboard\rules\local.rules"
+```
 
-# \- Scikit-learn
+Lancer la détection IA :
 
-# \- Random Forest
+```powershell
+py ai_detection.py
+```
 
-# \- Suricata IDS
+Lancer le dashboard dans un autre terminal :
 
-# \- Streamlit
+```powershell
+py -m streamlit run dashboard.py
+```
 
-# \- Joblib
+Pour arrêter les programmes de capture, utiliser `Ctrl + C` dans leurs fenêtres respectives.
 
-# \- Windows / PowerShell
+### 7. Résultats de la démonstration
 
-# 
+Lors des tests effectués avec Kali Linux, un scan TCP SYN a été réalisé depuis l'adresse IP `192.168.111.129` vers la machine cible `192.168.111.131`.
 
-# \### 4. Architecture du système
+Suricata a détecté le trafic grâce à la règle locale :
 
-# 
+`LOCAL Possible TCP SYN Port Scan`
 
-# Le système est composé de trois parties principales :
+Le modèle Random Forest a également identifié le trafic comme suspect et enregistré les alertes dans `ai_alerts.json`.
 
-# 
+**Résultats observés sur le Dashboard lors de la dernière démonstration :**
 
-# \*\*A. Détection\*\*
+| Indicateur | Résultat |
+|---|---:|
+| Total des alertes | 723 |
+| Alertes Suricata | 721 |
+| Alertes IA | 2 |
+| IP sources suspectes | 1 |
 
-# 
+Ces chiffres correspondent à une observation pendant la démonstration et peuvent évoluer lors de nouveaux tests.
 
-# \- Capture des paquets réseau avec Scapy.
+### 8. Prévention
 
-# \- Extraction des caractéristiques du trafic.
+Le module de prévention identifie les adresses IP suspectes et simule leur blocage pendant une durée définie de 300 secondes.
 
-# \- Analyse du trafic avec le modèle Random Forest.
+**Remarque importante :** le paramètre `dry_run=True` est utilisé. Le blocage est donc simulé et aucune règle de blocage réelle n'est appliquée au pare-feu Windows.
 
-# \- Génération des alertes IA.
+### 9. Conclusion
 
-# 
+Cette partie du projet met en œuvre une solution combinant la détection basée sur Suricata et l'analyse intelligente du trafic réseau avec un modèle Random Forest.
 
-# \*\*B. Prévention\*\*
+L'intégration des alertes dans un dashboard Streamlit permet de centraliser les événements et de faciliter la surveillance du réseau.
 
-# 
-
-# \- Identification des adresses IP suspectes.
-
-# \- Vérification des adresses IP protégées.
-
-# \- Simulation du blocage des adresses IP avec le module `prevention.py`.
-
-# 
-
-# \*\*C. Monitoring Dashboard\*\*
-
-# 
-
-# \- Lecture des alertes Suricata depuis `eve.json`.
-
-# \- Lecture des alertes IA depuis `ai\_alerts.json`.
-
-# \- Affichage du nombre total d'alertes.
-
-# \- Affichage des statistiques et des adresses IP suspectes.
-
-# 
-
-# \### 5. Structure du projet
-
-# 
-
-# ```text
-
-# Task\_3\_IDS\_Prevention\_Dashboard/
-
-# │
-
-# ├── ai\_detection.py
-
-# ├── dashboard.py
-
-# ├── ids\_detection.py
-
-# ├── prevention.py
-
-# ├── requirements.txt
-
-# ├── README.md
-
-# │
-
-# ├── models/
-
-# │   └── model.pkl
-
-# │
-
-# └── rules/
-
-# &#x20;   └── local.rules
-
-# ```
-
-# 
-
-# \### 6. Exécution du projet
-
-# 
-
-# Installer les dépendances :
-
-# 
-
-# ```bash
-
-# pip install -r requirements.txt
-
-# ```
-
-# 
-
-# Lancer la détection IA :
-
-# 
-
-# ```bash
-
-# py ai\_detection.py
-
-# ```
-
-# 
-
-# Lancer le Dashboard :
-
-# 
-
-# ```bash
-
-# py -m streamlit run dashboard.py
-
-# ```
-
-# 
-
-# Arrêter la capture avec `Ctrl + C`.
-
-# 
-
-# \### 7. Résultats des tests
-
-# 
-
-# Lors du test effectué avec une machine Kali Linux, le système a détecté un trafic TCP suspect provenant de l'adresse IP `192.168.111.129` et destiné à la machine `192.168.111.131`.
-
-# 
-
-# L'alerte IA a été enregistrée avec succès dans le fichier `ai\_alerts.json`.
-
-# 
-
-# \*\*Résultats observés sur le Dashboard :\*\*
-
-# 
-
-# | Indicateur | Résultat |
-
-# |---|---:|
-
-# | Total des alertes | 362 |
-
-# | Alertes Suricata | 361 |
-
-# | Alertes IA | 1 |
-
-# | IP sources suspectes | 1 |
-
-# 
-
-# \### 8. Prévention
-
-# 
-
-# Le module de prévention identifie les adresses IP suspectes et simule leur blocage pendant une durée définie.
-
-# 
-
-# \*\*Remarque :\*\* le mode `dry\_run=True` est utilisé pour les tests. Aucun blocage réel par le pare-feu Windows n'est effectué.
-
-# 
-
-# \### 9. Conclusion
-
-# 
-
-# Ce projet met en œuvre une solution combinant un IDS basé sur Suricata et une détection intelligente utilisant le Machine Learning.
-
-# 
-
-# L'intégration des deux sources de détection dans un Dashboard Streamlit permet de centraliser les alertes et de faciliter la surveillance du réseau.
-
-# 
-
-# Les tests réalisés confirment le fonctionnement de la détection IA, l'enregistrement des alertes et leur visualisation dans le Dashboard.
-
+Les tests réalisés confirment le fonctionnement de la capture réseau, de la détection Suricata, de la détection IA, de l'enregistrement des alertes et de leur visualisation.
