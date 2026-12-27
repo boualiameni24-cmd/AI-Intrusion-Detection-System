@@ -1,0 +1,44 @@
+{
+  "best_model": "Random Forest",
+  "expected_columns_order": [
+    "dst_port",
+    "packet_length",
+    "attempts_last_2s",
+    "unique_dst_ports_2s",
+    "unique_dst_ips_2s",
+    "protocol",
+    "tcp_flags",
+    "connection_status"
+  ],
+  "numeric_features": [
+    "dst_port",
+    "packet_length",
+    "attempts_last_2s",
+    "unique_dst_ports_2s",
+    "unique_dst_ips_2s"
+  ],
+  "categorical_features": [
+    "protocol",
+    "tcp_flags",
+    "connection_status"
+  ],
+  "excluded_columns": [
+    "timestamp",
+    "src_ip",
+    "dst_ip",
+    "src_port"
+  ],
+  "label_mapping": {
+    "normal": 0,
+    "probing": 1
+  },
+  "test_metrics": {
+    "accuracy": 0.9804741980474198,
+    "precision": 0.993103448275862,
+    "recall": 0.9829351535836177,
+    "f1_score": 0.9879931389365352,
+    "fpr": 0.030534351145038167,
+    "cv_f1_mean": 0.9890383623881511,
+    "cv_f1_std": 0.0026024036398308004
+  }
+}
