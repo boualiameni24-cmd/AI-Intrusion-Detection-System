@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-28T14:25:07.212513+01:00", "ip": "192.168.111.129", "action": "BLOCK", "duration_seconds": 300, "mode": "simulation"}
+{"timestamp": "2026-12-28T14:25:07.213504+01:00", "ip": "192.168.111.129", "action": "UNBLOCK", "duration_seconds": 300, "mode": "simulation"}
